@@ -1,0 +1,196 @@
+{
+  "provider": "huaweicloud",
+  "display_name": "Huawei Cloud",
+  "provider_source": "huaweicloud/huaweicloud",
+  "provider_version_constraint": ">= 1.60.0",
+  "terraform_min_version": ">= 1.5.0",
+  "verified_at": "2026-11-11",
+  "verified_source": "registry.terraform.io/providers/huaweicloud/huaweicloud — catalog mapped from provider docs, pending real terraform init verification.",
+  "categories": {
+    "network": "network.tf",
+    "compute": "compute.tf",
+    "storage": "storage.tf",
+    "containers": "containers.tf",
+    "database": "database.tf",
+    "load_balancing": "load_balancing.tf"
+  },
+  "resources": [
+    {
+      "id": "vpc",
+      "label": "VPC",
+      "category": "network",
+      "terraform_type": "huaweicloud_vpc",
+      "status": "enabled",
+      "required": ["cidr"],
+      "optional": ["name", "enterprise_project_id", "tags"],
+      "sensitive": [],
+      "outputs": [
+        {"name": "id", "attribute": "id", "description": "ID of the VPC."},
+        {"name": "cidr", "attribute": "cidr", "description": "CIDR block of the VPC."}
+      ]
+    },
+    {
+      "id": "subnet",
+      "label": "Subnet",
+      "category": "network",
+      "terraform_type": "huaweicloud_vpc_subnet",
+      "status": "enabled",
+      "required": ["vpc_id", "cidr"],
+      "optional": ["name", "gateway_ip", "availability_zone", "tags"],
+      "sensitive": [],
+      "outputs": [
+        {"name": "id", "attribute": "id", "description": "ID of the subnet."}
+      ]
+    },
+    {
+      "id": "security_group",
+      "label": "Security group",
+      "category": "network",
+      "terraform_type": "huaweicloud_networking_secgroup",
+      "status": "enabled",
+      "required": [],
+      "optional": ["name", "description", "tags"],
+      "sensitive": [],
+      "outputs": [
+        {"name": "id", "attribute": "id", "description": "ID of the security group."}
+      ]
+    },
+    {
+      "id": "secgroup_rule",
+      "label": "Security group rule",
+      "category": "network",
+      "terraform_type": "huaweicloud_networking_secgroup_rule",
+      "status": "enabled",
+      "required": ["direction", "ethertype", "security_group_id"],
+      "optional": ["action", "protocol", "ports", "port_range_min", "port_range_max", "remote_ip_prefix", "description", "priority"],
+      "sensitive": [],
+      "outputs": [
+        {"name": "id", "attribute": "id", "description": "ID of the security group rule."}
+      ]
+    },
+    {
+      "id": "ecs",
+      "label": "ECS instance",
+      "category": "compute",
+      "terraform_type": "huaweicloud_compute_instance",
+      "status": "enabled",
+      "required": ["image_id", "flavor_id"],
+      "optional": [
+        "name",
+        "security_group_ids",
+        "availability_zone",
+        "key_pair",
+        "user_data",
+        "tags"
+      ],
+      "block_names": ["network"],
+      "sensitive": [],
+      "outputs": [
+        {"name": "id", "attribute": "id", "description": "ID of the ECS instance."},
+        {"name": "public_ip", "attribute": "access_ip_v4", "description": "Public IP of the instance, if any."},
+        {"name": "private_ip", "attribute": "network.0.fixed_ip_v4", "description": "Private IP of the instance."}
+      ]
+    },
+    {
+      "id": "obs_bucket",
+      "label": "OBS bucket",
+      "category": "storage",
+      "terraform_type": "huaweicloud_obs_bucket",
+      "status": "enabled",
+      "required": ["bucket"],
+      "optional": ["acl", "storage_class", "tags"],
+      "sensitive": [],
+      "outputs": [
+        {"name": "id", "attribute": "id", "description": "ID of the OBS bucket."}
+      ]
+    },
+    {
+      "id": "eip",
+      "label": "EIP",
+      "category": "network",
+      "terraform_type": "huaweicloud_vpc_eip",
+      "status": "enabled",
+      "required": [],
+      "optional": ["name", "tags"],
+      "block_names": ["publicip", "bandwidth"],
+      "sensitive": [],
+      "outputs": [
+        {"name": "public_ip", "attribute": "address", "description": "Allocated public IP address."},
+        {"name": "id", "attribute": "id", "description": "ID of the EIP."}
+      ]
+    },
+    {
+      "id": "elb",
+      "label": "ELB",
+      "category": "load_balancing",
+      "terraform_type": "huaweicloud_elb_loadbalancer",
+      "status": "enabled",
+      "required": ["name"],
+      "optional": ["description", "vip_subnet_id", "security_group_id", "tags"],
+      "sensitive": [],
+      "outputs": [
+        {"name": "id", "attribute": "id", "description": "ID of the load balancer."},
+        {"name": "vip_address", "attribute": "vip_address", "description": "VIP address of the load balancer."}
+      ]
+    },
+    {
+      "id": "rds",
+      "label": "RDS instance",
+      "category": "database",
+      "terraform_type": "huaweicloud_rds_instance",
+      "status": "enabled",
+      "required": ["name", "flavor", "dbengine", "dbengine_version"],
+      "optional": [
+        "volume_type",
+        "volume_size",
+        "vpc_id",
+        "subnet_id",
+        "security_group_id",
+        "password",
+        "tags"
+      ],
+      "sensitive": ["password"],
+      "outputs": [
+        {"name": "id", "attribute": "id", "description": "ID of the RDS instance."},
+        {"name": "private_ip", "attribute": "private_ip", "description": "Private IP of the RDS instance."}
+      ]
+    },
+    {
+      "id": "cce",
+      "label": "CCE cluster",
+      "category": "containers",
+      "terraform_type": "huaweicloud_cce_cluster",
+      "status": "enabled",
+      "required": ["name", "flavor_id", "vpc_id", "subnet_id"],
+      "optional": ["container_network_type", "container_network_cidr", "version", "tags"],
+      "sensitive": [],
+      "outputs": [
+        {"name": "id", "attribute": "id", "description": "ID of the CCE cluster."},
+        {"name": "endpoint", "attribute": "endpoints.0.internal", "description": "Internal endpoint of the CCE cluster."}
+      ]
+    },
+    {
+      "id": "autoscaling",
+      "label": "Auto Scaling group",
+      "category": "compute",
+      "terraform_type": "huaweicloud_as_group",
+      "status": "enabled",
+      "required": ["scaling_group_name", "vpc_id"],
+      "optional": [
+        "desire_instance_number",
+        "min_instance_number",
+        "max_instance_number",
+        "subnet_id",
+        "security_group_id",
+        "flavor_id",
+        "image_id",
+        "key_name",
+        "tags"
+      ],
+      "sensitive": [],
+      "outputs": [
+        {"name": "id", "attribute": "id", "description": "ID of the Auto Scaling group."}
+      ]
+    }
+  ]
+}

@@ -1,0 +1,122 @@
+{
+  "provider": "aws",
+  "name": "demo",
+  "region": "af-south-1",
+  "resources": [
+    {
+      "type": "vpc",
+      "name": "demo_vpc",
+      "attributes": {
+        "cidr_block": "10.0.0.0/16",
+        "enable_dns_hostnames": true,
+        "tags": {
+          "Name": "demo-vpc"
+        }
+      }
+    },
+    {
+      "type": "subnet",
+      "name": "demo_subnet",
+      "attributes": {
+        "vpc_id": {
+          "$ref": "demo_vpc.id"
+        },
+        "cidr_block": "10.0.0.0/24",
+        "map_public_ip_on_launch": false,
+        "tags": {
+          "Name": "demo-subnet"
+        }
+      }
+    },
+    {
+      "type": "security_group",
+      "name": "demo_sg",
+      "attributes": {
+        "name": "demo-web-sg",
+        "description": "Web access for demo",
+        "vpc_id": {
+          "$ref": "demo_vpc.id"
+        },
+        "ingress_rules": [
+          {
+            "ip_protocol": "tcp",
+            "from_port": 80,
+            "to_port": 80,
+            "cidr_ipv4": "10.0.0.0/16"
+          },
+          {
+            "ip_protocol": "tcp",
+            "from_port": 443,
+            "to_port": 443,
+            "cidr_ipv4": "10.0.0.0/16"
+          }
+        ],
+        "tags": {
+          "Name": "demo-web"
+        }
+      }
+    },
+    {
+      "type": "instance",
+      "name": "demo_web",
+      "attributes": {
+        "ami": {
+          "$data": "demo_ami.id"
+        },
+        "instance_type": "t3.micro",
+        "subnet_id": {
+          "$ref": "demo_subnet.id"
+        },
+        "vpc_security_group_ids": [
+          {
+            "$ref": "demo_sg.id"
+          }
+        ],
+        "associate_public_ip_address": false,
+        "tags": {
+          "Name": "demo-web"
+        }
+      }
+    }
+  ],
+  "data_sources": [
+    {
+      "type": "aws_ami",
+      "name": "demo_ami",
+      "attributes": {
+        "most_recent": true,
+        "owners": [
+          "amazon"
+        ],
+        "filter": [
+          {
+            "name": "name",
+            "values": [
+              "al2023-ami-2023.*-x86_64"
+            ]
+          },
+          {
+            "name": "architecture",
+            "values": [
+              "x86_64"
+            ]
+          },
+          {
+            "name": "virtualization-type",
+            "values": [
+              "hvm"
+            ]
+          },
+          {
+            "name": "state",
+            "values": [
+              "available"
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "acknowledged_worldwide": true,
+  "enable_outputs": true
+}

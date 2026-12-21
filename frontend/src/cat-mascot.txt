@@ -1,0 +1,14 @@
+
+      <svg className="cat-mascot" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Mascot">
+        <circle cx="32" cy="34" r="22" fill="#7c3aed" opacity="0.15"/>
+        <path d="M16 20 L20 8 L28 18 Z" fill="#7c3aed" opacity="0.8"/>
+        <path d="M48 20 L44 8 L36 18 Z" fill="#7c3aed" opacity="0.8"/>
+        <circle cx="24" cy="30" r="3.5" fill="#7c3aed"/>
+        <circle cx="40" cy="30" r="3.5" fill="#7c3aed"/>
+        <circle cx="24" cy="30" r="1.5" fill="#fff"/>
+        <circle cx="40" cy="30" r="1.5" fill="#fff"/>
+        <path d="M28 38 Q32 42 36 38" stroke="#7c3aed" strokeWidth="2" fill="none" strokeLinecap="round"/>
+        <path d="M32 36 L30 40 L34 40 Z" fill="#7c3aed" opacity="0.6"/>
+        <line x1="18" y1="36" x2="26" y2="37" stroke="#7c3aed" strokeWidth="1.5" opacity="0.4"/>
+        <line x1="46" y1="36" x2="38" y2="37" stroke="#7c3aed" strokeWidth="1.5" opacity="0.4"/>
+      </svg>

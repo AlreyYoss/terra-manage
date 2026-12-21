@@ -1,0 +1,100 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="600" viewBox="0 0 900 600">
+  <defs>
+    <linearGradient id="sidebar4" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#1a1a2e"/>
+      <stop offset="1" stop-color="#16213e"/>
+    </linearGradient>
+    <filter id="glow4">
+      <feGaussianBlur stdDeviation="2" result="blur"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <linearGradient id="btn4" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#8B52CC"/>
+      <stop offset="1" stop-color="#7B42BC"/>
+    </linearGradient>
+  </defs>
+  <rect width="900" height="600" fill="#f8f9fa"/>
+  <!-- Dark sidebar -->
+  <rect width="200" height="600" fill="url(#sidebar4)"/>
+  <!-- Cat logo -->
+  <g transform="translate(30, 25)">
+    <path d="M-8,-5 L-5,-12 L-2,-5 Z" fill="#7B42BC"/>
+    <path d="M8,-5 L5,-12 L2,-5 Z" fill="#7B42BC"/>
+    <circle cx="0" cy="0" r="10" fill="#7B42BC"/>
+    <circle cx="-3.5" cy="-1" r="2" fill="#fff"/>
+    <circle cx="3.5" cy="-1" r="2" fill="#fff"/>
+    <path d="M-2,2 L0,4 L2,2" fill="none" stroke="#fff" stroke-width="1" stroke-linecap="round"/>
+  </g>
+  <text x="55" y="30" fill="#fff" font-family="Inter,sans-serif" font-size="15" font-weight="700">TerraForm</text>
+  <text x="55" y="45" fill="#888" font-family="Inter,sans-serif" font-size="10">Generator 🐱</text>
+  <!-- Nav -->
+  <rect x="10" y="70" width="180" height="36" fill="#7B42BC" opacity="0.2" rx="8"/>
+  <circle cx="28" cy="88" r="3.5" fill="#7B42BC"/>
+  <text x="42" y="92" fill="#c8b8e8" font-family="Inter,sans-serif" font-size="13" font-weight="600">Setup</text>
+  <text x="42" y="128" fill="#888" font-family="Inter,sans-serif" font-size="13">Build</text>
+  <text x="42" y="164" fill="#888" font-family="Inter,sans-serif" font-size="13">Review</text>
+  <text x="42" y="200" fill="#888" font-family="Inter,sans-serif" font-size="13">Download</text>
+  <!-- Cat in sidebar bottom - success expression -->
+  <g transform="translate(100, 530)">
+    <path d="M-16,-10 L-10,-22 L-5,-10 Z" fill="#00d4aa"/>
+    <path d="M16,-10 L10,-22 L5,-10 Z" fill="#00d4aa"/>
+    <circle cx="0" cy="0" r="18" fill="#00d4aa"/>
+    <path d="M-7,-3 Q-4,-7 -1,-3" fill="none" stroke="#fff" stroke-width="1.5" stroke-linecap="round"/>
+    <path d="M1,-3 Q4,-7 7,-3" fill="none" stroke="#fff" stroke-width="1.5" stroke-linecap="round"/>
+    <path d="M-4,4 L0,8 L4,4" fill="none" stroke="#fff" stroke-width="1.5" stroke-linecap="round"/>
+  </g>
+  <text x="100" y="565" text-anchor="middle" fill="#00d4aa" font-family="Inter,sans-serif" font-size="10" font-weight="600">搞定啦!</text>
+  <rect x="20" y="580" width="160" height="3" fill="#7B42BC" rx="1.5"/>
+  <!-- Main content area -->
+  <text x="230" y="40" fill="#1a1a2e" font-family="Inter,sans-serif" font-size="22" font-weight="700">Build</text>
+  <text x="230" y="58" fill="#888" font-family="Inter,sans-serif" font-size="12">Add and configure resources</text>
+  <!-- Resource cards with hover glow on first -->
+  <rect x="230" y="75" width="200" height="85" fill="#fff" stroke="#7B42BC" stroke-width="2" rx="12" filter="url(#glow4)"/>
+  <rect x="240" y="85" width="4" height="65" fill="#7B42BC" rx="2"/>
+  <text x="252" y="103" fill="#333" font-family="Inter,sans-serif" font-size="13" font-weight="600">VPC</text>
+  <text x="252" y="120" fill="#888" font-family="Inter,sans-serif" font-size="11">10.0.0.0/16</text>
+  <text x="252" y="138" fill="#7B42BC" font-family="Inter,sans-serif" font-size="10" font-weight="600">● active</text>
+  <text x="405" y="158" fill="#7B42BC" font-family="Inter,sans-serif" font-size="8" font-style="italic">↑ hover glow</text>
+  <rect x="440" y="75" width="200" height="85" fill="#fff" stroke="#e0e0e0" stroke-width="1" rx="12"/>
+  <rect x="450" y="85" width="4" height="65" fill="#ff9900" rx="2"/>
+  <text x="462" y="103" fill="#333" font-family="Inter,sans-serif" font-size="13" font-weight="600">Subnet</text>
+  <text x="462" y="120" fill="#888" font-family="Inter,sans-serif" font-size="11">10.0.0.0/24</text>
+  <text x="462" y="138" fill="#888" font-family="Inter,sans-serif" font-size="10">○ configured</text>
+  <rect x="650" y="75" width="200" height="85" fill="#fff" stroke="#e0e0e0" stroke-width="1" rx="12"/>
+  <rect x="660" y="85" width="4" height="65" fill="#00d4aa" rx="2"/>
+  <text x="672" y="103" fill="#333" font-family="Inter,sans-serif" font-size="13" font-weight="600">Security Group</text>
+  <text x="672" y="120" fill="#888" font-family="Inter,sans-serif" font-size="11">3 ingress rules</text>
+  <text x="672" y="138" fill="#888" font-family="Inter,sans-serif" font-size="10">○ configured</text>
+  <!-- Add resource button -->
+  <rect x="230" y="175" width="620" height="40" fill="#fff" stroke="#d0d7de" stroke-width="1.5" stroke-dasharray="4 3" rx="10"/>
+  <text x="540" y="200" text-anchor="middle" fill="#888" font-family="Inter,sans-serif" font-size="13">+ Add resource</text>
+  <!-- Review section -->
+  <text x="230" y="245" fill="#1a1a2e" font-family="Inter,sans-serif" font-size="18" font-weight="700">Review</text>
+  <rect x="230" y="255" width="620" height="50" fill="#fff" stroke="#e0e0e0" stroke-width="1" rx="10"/>
+  <text x="245" y="275" fill="#555" font-family="Inter,sans-serif" font-size="12">Provider: <tspan font-weight="600" fill="#7B42BC">AWS</tspan> (hashicorp/aws &gt;= 5.0) · Terraform &gt;= 1.5.0</text>
+  <text x="245" y="293" fill="#888" font-family="Inter,sans-serif" font-size="11">3 resources · 0 data sources</text>
+  <!-- Buttons with glow effect -->
+  <rect x="230" y="320" width="130" height="42" fill="url(#btn4)" rx="10" filter="url(#glow4)"/>
+  <text x="255" y="346" fill="#fff" font-family="Inter,sans-serif" font-size="14" font-weight="600">Generate ✨</text>
+  <rect x="370" y="320" width="100" height="42" fill="#fff" stroke="#d0d7de" stroke-width="1.5" rx="10"/>
+  <text x="390" y="346" fill="#555" font-family="Inter,sans-serif" font-size="14">Validate</text>
+  <rect x="480" y="320" width="140" height="42" fill="#fff" stroke="#d0d7de" stroke-width="1.5" rx="10"/>
+  <text x="500" y="346" fill="#555" font-family="Inter,sans-serif" font-size="14">CLI Validate</text>
+  <!-- Loading state with cat spinner -->
+  <rect x="230" y="380" width="620" height="60" fill="#fff" stroke="#e0e0e0" stroke-width="1" rx="10"/>
+  <g transform="translate(255, 410)">
+    <circle cx="0" cy="0" r="10" fill="none" stroke="#e0e0e0" stroke-width="2.5"/>
+    <path d="M 0 -10 A 10 10 0 0 1 10 0" fill="none" stroke="#7B42BC" stroke-width="2.5" stroke-linecap="round"/>
+  </g>
+  <text x="280" y="408" fill="#7B42BC" font-family="Inter,sans-serif" font-size="12" font-weight="600">Validating with terraform CLI...</text>
+  <text x="280" y="425" fill="#888" font-family="Inter,sans-serif" font-size="11">Running terraform init + validate... this may take a moment.</text>
+  <!-- Feature summary -->
+  <rect x="230" y="460" width="620" height="120" fill="#f6f8fa" stroke="#e0e0e0" stroke-width="1" rx="8"/>
+  <text x="245" y="482" fill="#1a1a2e" font-family="Inter,sans-serif" font-size="13" font-weight="700">✨ Combined Features:</text>
+  <text x="245" y="502" fill="#555" font-family="Inter,sans-serif" font-size="11">🎨 Dark sidebar #1a1a2e + brand purple #7B42BC + card layout with 12px radius</text>
+  <text x="245" y="520" fill="#555" font-family="Inter,sans-serif" font-size="11">⚡ CSS animations: hover glow, card lift, button press, page fadeIn 0.3s</text>
+  <text x="245" y="538" fill="#555" font-family="Inter,sans-serif" font-size="11">🐱 SVG cat mascot: 4 expressions (idle/loading/success/error), color-coded</text>
+  <text x="245" y="556" fill="#555" font-family="Inter,sans-serif" font-size="11">🔤 Modern font: Inter / -apple-system, clean typography hierarchy</text>
+  <text x="245" y="574" fill="#555" font-family="Inter,sans-serif" font-size="11">📦 All CSS+SVG only, no external dependencies, zero performance impact</text>
+  <text x="450" y="595" text-anchor="middle" fill="#aaa" font-family="Inter,sans-serif" font-size="11">Mockup 4: Combined — Trendy Design + Micro Animations + Cat Mascot</text>
+</svg>

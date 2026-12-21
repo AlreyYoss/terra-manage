@@ -1,0 +1,88 @@
+
+/* Progress bar */
+.progress-bar {
+  display: flex;
+  gap: 0;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.progress-step {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px 4px 4px;
+  position: relative;
+}
+
+.progress-step:not(:last-child)::after {
+  content: "";
+  width: 24px;
+  height: 2px;
+  background: var(--border);
+  margin-left: 4px;
+}
+
+.progress-step.done:not(:last-child)::after {
+  background: var(--accent);
+}
+
+.progress-circle {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 13px;
+  font-weight: 600;
+  border: 2px solid var(--border);
+  color: var(--muted);
+  background: var(--panel);
+  transition: all 0.25s;
+}
+
+.progress-step.done .progress-circle {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: #fff;
+}
+
+.progress-step.current .progress-circle {
+  border-color: var(--accent);
+  color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-light);
+}
+
+.progress-label {
+  font-size: 13px;
+  color: var(--muted);
+  transition: color 0.2s;
+}
+
+.progress-step.current .progress-label {
+  color: var(--text);
+  font-weight: 600;
+}
+
+.progress-step.done .progress-label {
+  color: var(--accent-dark);
+}
+
+/* Cat mascot */
+.cat-mascot {
+  position: fixed;
+  bottom: 16px;
+  right: 16px;
+  width: 56px;
+  height: 56px;
+  opacity: 0.7;
+  z-index: 100;
+  transition: opacity 0.3s, transform 0.3s;
+  cursor: pointer;
+}
+
+.cat-mascot:hover {
+  opacity: 1;
+  transform: scale(1.1) rotate(-5deg);
+}

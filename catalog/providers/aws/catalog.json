@@ -1,0 +1,259 @@
+{
+  "provider": "aws",
+  "display_name": "AWS",
+  "provider_source": "hashicorp/aws",
+  "provider_version_constraint": "~> 6.70",
+  "terraform_min_version": ">= 1.5.0",
+  "verified_at": "2026-11-11",
+  "verified_source": "github.com/hashicorp/terraform-provider-aws — catalog verified against v6.70.0 (2026-10-22); real terraform init tested with v6.72.0 (2026-11-11). See docs/CATALOG_AWS.md",
+  "categories": {
+    "network": "network.tf",
+    "compute": "compute.tf",
+    "storage": "storage.tf",
+    "containers": "containers.tf",
+    "identity": "identity.tf",
+    "database": "database.tf",
+    "load_balancing": "load_balancing.tf"
+  },
+  "resources": [
+    {
+      "id": "vpc",
+      "label": "VPC",
+      "category": "network",
+      "terraform_type": "aws_vpc",
+      "status": "enabled",
+      "required": ["cidr_block"],
+      "optional": ["enable_dns_support", "enable_dns_hostnames", "tags"],
+      "sensitive": [],
+      "outputs": [
+        {"name": "id", "attribute": "id", "description": "ID of the VPC."},
+        {"name": "cidr_block", "attribute": "cidr_block", "description": "CIDR block of the VPC."}
+      ]
+    },
+    {
+      "id": "subnet",
+      "label": "Subnet",
+      "category": "network",
+      "terraform_type": "aws_subnet",
+      "status": "enabled",
+      "required": ["vpc_id", "cidr_block"],
+      "optional": ["availability_zone", "map_public_ip_on_launch", "tags"],
+      "sensitive": [],
+      "outputs": [
+        {"name": "id", "attribute": "id", "description": "ID of the subnet."}
+      ]
+    },
+    {
+      "id": "internet_gateway",
+      "label": "Internet gateway",
+      "category": "network",
+      "terraform_type": "aws_internet_gateway",
+      "status": "enabled",
+      "required": ["vpc_id"],
+      "optional": ["tags"],
+      "sensitive": [],
+      "outputs": [
+        {"name": "id", "attribute": "id", "description": "ID of the internet gateway."}
+      ]
+    },
+    {
+      "id": "security_group",
+      "label": "Security group",
+      "category": "network",
+      "terraform_type": "aws_security_group",
+      "status": "enabled",
+      "required": [],
+      "optional": ["name", "description", "vpc_id", "ingress_rules", "tags"],
+      "sensitive": [],
+      "expansions": {
+        "ingress_rules": "aws_vpc_security_group_ingress_rule",
+        "egress_rules": "aws_vpc_security_group_egress_rule"
+      },
+      "outputs": [
+        {"name": "id", "attribute": "id", "description": "ID of the security group."}
+      ]
+    },
+    {
+      "id": "instance",
+      "label": "EC2 instance",
+      "category": "compute",
+      "terraform_type": "aws_instance",
+      "status": "enabled",
+      "required": ["ami", "instance_type"],
+      "optional": [
+        "subnet_id",
+        "vpc_security_group_ids",
+        "associate_public_ip_address",
+        "key_name",
+        "user_data",
+        "tags"
+      ],
+      "sensitive": [],
+      "block_names": ["root_block_device", "ebs_block_device"],
+      "outputs": [
+        {"name": "id", "attribute": "id", "description": "ID of the instance."},
+        {"name": "public_ip", "attribute": "public_ip", "description": "Public IP of the instance, if any."},
+        {"name": "private_ip", "attribute": "private_ip", "description": "Private IP of the instance."}
+      ]
+    },
+    {
+      "id": "s3_bucket",
+      "label": "S3 bucket",
+      "category": "storage",
+      "terraform_type": "aws_s3_bucket",
+      "status": "enabled",
+      "required": ["bucket"],
+      "optional": ["tags"],
+      "sensitive": [],
+      "outputs": [
+        {"name": "id", "attribute": "id", "description": "Name/ID of the bucket."},
+        {"name": "arn", "attribute": "arn", "description": "ARN of the bucket."}
+      ]
+    },
+    {
+      "id": "eip",
+      "label": "EIP",
+      "category": "network",
+      "terraform_type": "aws_eip",
+      "status": "enabled",
+      "required": ["domain"],
+      "optional": ["instance", "tags"],
+      "sensitive": [],
+      "outputs": [
+        {"name": "public_ip", "attribute": "public_ip", "description": "Allocated public IP."},
+        {"name": "allocation_id", "attribute": "allocation_id", "description": "Allocation ID."}
+      ]
+    },
+    {
+      "id": "iam",
+      "label": "IAM",
+      "category": "identity",
+      "terraform_type": "aws_iam_role",
+      "status": "enabled",
+      "required": ["assume_role_policy"],
+      "optional": ["name", "description", "tags", "managed_policy_arns", "create_instance_profile"],
+      "sensitive": [],
+      "outputs": [
+        {"name": "arn", "attribute": "arn", "description": "ARN of the role."}
+      ]
+    },
+    {
+      "id": "rds",
+      "label": "RDS",
+      "category": "database",
+      "terraform_type": "aws_db_instance",
+      "status": "enabled",
+      "required": ["engine", "instance_class", "allocated_storage"],
+      "optional": [
+        "identifier",
+        "username",
+        "password",
+        "vpc_security_group_ids",
+        "subnet_ids",
+        "publicly_accessible",
+        "multi_az",
+        "tags"
+      ],
+      "sensitive": ["password"],
+      "outputs": [
+        {"name": "endpoint", "attribute": "endpoint", "description": "Connection endpoint."}
+      ]
+    },
+    {
+      "id": "elb",
+      "label": "ELB",
+      "category": "load_balancing",
+      "terraform_type": "aws_lb",
+      "status": "enabled",
+      "required": ["load_balancer_type", "subnets"],
+      "optional": [
+        "name",
+        "internal",
+        "security_groups",
+        "tags",
+        "listener_port",
+        "listener_protocol",
+        "target_group_name",
+        "target_group_port",
+        "target_group_protocol",
+        "target_group_vpc_id",
+        "health_check_path"
+      ],
+      "sensitive": [],
+      "outputs": [
+        {"name": "dns_name", "attribute": "dns_name", "description": "DNS name of the load balancer."}
+      ]
+    },
+    {
+      "id": "ecs",
+      "label": "ECS",
+      "category": "containers",
+      "terraform_type": "aws_ecs_cluster",
+      "status": "enabled",
+      "required": [],
+      "optional": [
+        "name",
+        "tags",
+        "container_name",
+        "container_image",
+        "container_port",
+        "task_cpu",
+        "task_memory",
+        "family",
+        "service_desired_count",
+        "subnet_ids",
+        "security_group_ids"
+      ],
+      "sensitive": [],
+      "outputs": [
+        {"name": "arn", "attribute": "arn", "description": "ARN of the cluster."}
+      ]
+    },
+    {
+      "id": "eks",
+      "label": "EKS",
+      "category": "containers",
+      "terraform_type": "aws_eks_cluster",
+      "status": "enabled",
+      "required": ["name", "role_arn"],
+      "optional": [
+        "version",
+        "tags",
+        "node_role_arn",
+        "node_subnet_ids",
+        "node_instance_types",
+        "node_desired_size",
+        "node_min_size",
+        "node_max_size",
+        "node_group_name"
+      ],
+      "sensitive": [],
+      "outputs": [
+        {"name": "endpoint", "attribute": "endpoint", "description": "Cluster API endpoint."}
+      ]
+    },
+    {
+      "id": "autoscaling",
+      "label": "Auto Scaling",
+      "category": "compute",
+      "terraform_type": "aws_autoscaling_group",
+      "status": "enabled",
+      "required": ["min_size", "max_size"],
+      "optional": [
+        "desired_capacity",
+        "vpc_zone_identifier",
+        "tags",
+        "ami",
+        "instance_type",
+        "key_name",
+        "security_group_ids",
+        "launch_template_name"
+      ],
+      "sensitive": [],
+      "block_names": ["launch_template"],
+      "outputs": [
+        {"name": "id", "attribute": "id", "description": "ID of the Auto Scaling group."}
+      ]
+    }
+  ]
+}

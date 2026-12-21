@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="600" viewBox="0 0 900 600">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f8f9fa"/>
+      <stop offset="1" stop-color="#eef0f4"/>
+    </linearGradient>
+    <linearGradient id="sidebar" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#1a1a2e"/>
+      <stop offset="1" stop-color="#16213e"/>
+    </linearGradient>
+  </defs>
+  <rect width="900" height="600" fill="url(#bg)"/>
+  <!-- Sidebar -->
+  <rect width="200" height="600" fill="url(#sidebar)" rx="0"/>
+  <!-- Logo area -->
+  <rect x="20" y="20" width="40" height="40" fill="#7B42BC" rx="10"/>
+  <text x="70" y="45" fill="#fff" font-family="Inter,sans-serif" font-size="18" font-weight="700">TerraForm</text>
+  <text x="70" y="62" fill="#888" font-family="Inter,sans-serif" font-size="11">Generator</text>
+  <!-- Nav items -->
+  <rect x="10" y="90" width="180" height="38" fill="#7B42BC" opacity="0.2" rx="8"/>
+  <circle cx="30" cy="109" r="4" fill="#7B42BC"/>
+  <text x="45" y="113" fill="#c8b8e8" font-family="Inter,sans-serif" font-size="13" font-weight="600">Setup</text>
+  <text x="45" y="153" fill="#888" font-family="Inter,sans-serif" font-size="13">Build</text>
+  <text x="45" y="193" fill="#888" font-family="Inter,sans-serif" font-size="13">Review</text>
+  <text x="45" y="233" fill="#888" font-family="Inter,sans-serif" font-size="13">Download</text>
+  <!-- Brand color indicator -->
+  <rect x="20" y="560" width="160" height="3" fill="#7B42BC" rx="1.5"/>
+  <text x="20" y="555" fill="#666" font-family="Inter,sans-serif" font-size="10">Brand: #7B42BC</text>
+  <!-- Main content -->
+  <text x="230" y="45" fill="#1a1a2e" font-family="Inter,sans-serif" font-size="22" font-weight="700">Setup</text>
+  <text x="230" y="65" fill="#888" font-family="Inter,sans-serif" font-size="12">Configure your Terraform project</text>
+  <!-- Card 1: Project Name -->
+  <rect x="230" y="85" width="640" height="70" fill="#fff" stroke="#e0e0e0" stroke-width="1" rx="12"/>
+  <text x="250" y="110" fill="#555" font-family="Inter,sans-serif" font-size="12" font-weight="600">Project Name</text>
+  <rect x="250" y="120" width="300" height="24" fill="#f8f9fa" stroke="#d0d7de" stroke-width="1" rx="6"/>
+  <text x="260" y="137" fill="#333" font-family="Inter,sans-serif" font-size="13">demo</text>
+  <!-- Card 2: Provider -->
+  <rect x="230" y="170" width="640" height="70" fill="#fff" stroke="#e0e0e0" stroke-width="1" rx="12"/>
+  <text x="250" y="195" fill="#555" font-family="Inter,sans-serif" font-size="12" font-weight="600">Provider</text>
+  <rect x="250" y="205" width="120" height="24" fill="#7B42BC" opacity="0.1" stroke="#7B42BC" stroke-width="1.5" rx="6"/>
+  <text x="260" y="222" fill="#7B42BC" font-family="Inter,sans-serif" font-size="12" font-weight="600">AWS</text>
+  <rect x="380" y="205" width="120" height="24" fill="#f8f9fa" stroke="#d0d7de" stroke-width="1" rx="6"/>
+  <text x="390" y="222" fill="#666" font-family="Inter,sans-serif" font-size="12">Huawei Cloud</text>
+  <!-- Card 3: Region -->
+  <rect x="230" y="255" width="640" height="70" fill="#fff" stroke="#e0e0e0" stroke-width="1" rx="12"/>
+  <text x="250" y="280" fill="#555" font-family="Inter,sans-serif" font-size="12" font-weight="600">Region</text>
+  <rect x="250" y="290" width="200" height="24" fill="#f8f9fa" stroke="#d0d7de" stroke-width="1" rx="6"/>
+  <text x="260" y="307" fill="#333" font-family="Inter,sans-serif" font-size="13">us-east-1</text>
+  <text x="460" y="307" fill="#aaa" font-family="Inter,sans-serif" font-size="11">▾</text>
+  <!-- Buttons -->
+  <rect x="230" y="350" width="120" height="40" fill="#7B42BC" rx="10"/>
+  <text x="260" y="375" fill="#fff" font-family="Inter,sans-serif" font-size="14" font-weight="600">Apply Template</text>
+  <rect x="360" y="350" width="90" height="40" fill="#fff" stroke="#d0d7de" stroke-width="1.5" rx="10"/>
+  <text x="378" y="375" fill="#555" font-family="Inter,sans-serif" font-size="14">Cancel</text>
+  <!-- Template cards -->
+  <text x="230" y="420" fill="#1a1a2e" font-family="Inter,sans-serif" font-size="16" font-weight="700">Templates</text>
+  <rect x="230" y="435" width="200" height="80" fill="#fff" stroke="#e0e0e0" stroke-width="1" rx="12"/>
+  <rect x="240" y="445" width="180" height="3" fill="#7B42BC" rx="1.5"/>
+  <text x="245" y="465" fill="#333" font-family="Inter,sans-serif" font-size="13" font-weight="600">Basic Web Server</text>
+  <text x="245" y="482" fill="#888" font-family="Inter,sans-serif" font-size="11">VPC + SG + EC2</text>
+  <text x="245" y="500" fill="#7B42BC" font-family="Inter,sans-serif" font-size="10" font-weight="600">AWS</text>
+  <rect x="440" y="435" width="200" height="80" fill="#fff" stroke="#e0e0e0" stroke-width="1" rx="12"/>
+  <rect x="450" y="445" width="180" height="3" fill="#ff9900" rx="1.5"/>
+  <text x="455" y="465" fill="#333" font-family="Inter,sans-serif" font-size="13" font-weight="600">Basic ECS</text>
+  <text x="455" y="482" fill="#888" font-family="Inter,sans-serif" font-size="11">VPC + SG + ECS</text>
+  <text x="455" y="500" fill="#ff9900" font-family="Inter,sans-serif" font-size="10" font-weight="600">Huawei</text>
+  <rect x="650" y="435" width="200" height="80" fill="#fff" stroke="#e0e0e0" stroke-width="1" rx="12"/>
+  <rect x="660" y="445" width="180" height="3" fill="#00d4aa" rx="1.5"/>
+  <text x="665" y="465" fill="#333" font-family="Inter,sans-serif" font-size="13" font-weight="600">RDS + Web</text>
+  <text x="665" y="482" fill="#888" font-family="Inter,sans-serif" font-size="11">VPC + RDS + EC2</text>
+  <text x="665" y="500" fill="#00d4aa" font-family="Inter,sans-serif" font-size="10" font-weight="600">AWS</text>
+  <!-- Title -->
+  <text x="450" y="585" text-anchor="middle" fill="#aaa" font-family="Inter,sans-serif" font-size="11">Mockup 1: Trendy &amp; Clean — Dark Sidebar + Brand Purple #7B42BC + Card Layout</text>
+</svg>

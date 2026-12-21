@@ -1,0 +1,10 @@
+[project]
+name = "terraform-generator-backend"
+version = "0.1.0"
+description = "Local backend for the Terraform Generator MVP (catalog, validation, HCL generation)."
+requires-python = ">=3.11"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+addopts = "-q"

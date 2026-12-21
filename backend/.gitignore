@@ -1,0 +1,25 @@
+# Test directories
+**/test/
+**/tests/
+
+# Test files
+**/test_*
+**/*_test.*
+**/*.test.*
+
+# Local Terraform validation scratch directories
+/tf_debug_check/
+/tf_diag_tmp/
+/tf_hw_test/
+/tf_mirror_test*/
+/tf_test_tmp/
+
+# Generated diagnostic output
+/attrs_*.txt
+/debug_result.txt
+/gen_*_*.txt
+/huawei_*.txt
+/py_*.txt
+/python_test.txt
+/schema_parsed*.txt
+/test_*.txt

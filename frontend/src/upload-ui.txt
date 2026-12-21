@@ -1,0 +1,39 @@
+
+            <div className="upload-section">
+              <h3>Upload Template (ZIP)</h3>
+              <div className="field-grid">
+                <label>
+                  <span>Template name</span>
+                  <input value={uploadName} onChange={(e) => setUploadName(e.target.value)} placeholder="my-template" />
+                </label>
+                <label>
+                  <span>Description (optional)</span>
+                  <input value={uploadDescription} onChange={(e) => setUploadDescription(e.target.value)} placeholder="Description" />
+                </label>
+              </div>
+              <input
+                type="file"
+                accept=".zip"
+                onChange={async (e) => {
+                  const file = e.target.files?.[0];
+                  if (!file || !uploadName.trim()) return;
+                  setUploadBusy(true);
+                  try {
+                    const reader = new FileReader();
+                    reader.onload = async () => {
+                      const base64 = (reader.result as string).split(",")[1];
+                      const result = await api.uploadTemplate(uploadName.trim(), uploadDescription.trim(), base64);
+                      setNotice(`Uploaded: ${result.template.name} (${result.template.provider_display}, ${result.template.resource_count} resources)`);
+                      setUploadName("");
+                      setUploadDescription("");
+                    };
+                    reader.readAsDataURL(file);
+                  } catch (caught) {
+                    setError(describeApiError(caught));
+                  } finally {
+                    setUploadBusy(false);
+                  }
+                }}
+                disabled={uploadBusy || !uploadName.trim()}
+              />
+            </div>

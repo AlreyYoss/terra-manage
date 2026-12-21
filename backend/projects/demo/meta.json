@@ -1,0 +1,12 @@
+{
+  "name": "demo",
+  "provider": "aws",
+  "region": "af-south-1",
+  "environment": null,
+  "resource_count": 4,
+  "created_at": "2026-11-26T01:52:17.204040+00:00",
+  "updated_at": "2026-11-26T01:52:17.204963+00:00",
+  "last_deploy": null,
+  "deploy_status": "idle",
+  "archived": false
+}

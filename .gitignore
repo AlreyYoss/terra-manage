@@ -1,0 +1,36 @@
+# Python caches and virtual environments
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+
+# Node dependencies and build output
+node_modules/
+/frontend/dist/
+
+# Local environment files
+.env
+.env.*
+!.env.example
+!.env.*.example
+
+# Terraform working data and local variable files
+.terraform/
+*.tfstate
+*.tfstate.*
+crash.log
+crash.*.log
+*.tfvars
+!*.tfvars.example
+
+# Local runtime uploads
+/uploaded_templates/
+
+# Markdown files
+*.md
+*.MD
+
+# Generated test command output
+/test_err.txt
+/test_out.txt

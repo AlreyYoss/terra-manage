@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="600" viewBox="0 0 900 600">
+  <defs>
+    <filter id="glow">
+      <feGaussianBlur stdDeviation="3" result="blur"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <linearGradient id="btnGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#8B52CC"/>
+      <stop offset="1" stop-color="#7B42BC"/>
+    </linearGradient>
+  </defs>
+  <rect width="900" height="600" fill="#f8f9fa"/>
+  <!-- Header -->
+  <rect width="900" height="60" fill="#fff" stroke="#e0e0e0" stroke-width="1"/>
+  <rect x="20" y="15" width="30" height="30" fill="#7B42BC" rx="8"/>
+  <text x="60" y="38" fill="#1a1a2e" font-family="Inter,sans-serif" font-size="16" font-weight="700">Terraform Generator</text>
+  <!-- Step indicator with animation -->
+  <text x="30" y="100" fill="#1a1a2e" font-family="Inter,sans-serif" font-size="18" font-weight="700">Build</text>
+  <!-- Resource cards with hover effect -->
+  <rect x="30" y="120" width="250" height="100" fill="#fff" stroke="#7B42BC" stroke-width="2" rx="12" filter="url(#glow)"/>
+  <rect x="40" y="130" width="4" height="80" fill="#7B42BC" rx="2"/>
+  <text x="55" y="150" fill="#333" font-family="Inter,sans-serif" font-size="14" font-weight="600">VPC</text>
+  <text x="55" y="170" fill="#888" font-family="Inter,sans-serif" font-size="11">10.0.0.0/16</text>
+  <text x="55" y="190" fill="#7B42BC" font-family="Inter,sans-serif" font-size="10" font-weight="600">● active</text>
+  <text x="220" y="150" fill="#aaa" font-family="Inter,sans-serif" font-size="18">⚙</text>
+  <text x="240" y="210" fill="#7B42BC" font-family="Inter,sans-serif" font-size="9" font-style="italic">↑ hover: translateY(-2px) + glow</text>
+  <!-- Normal card (no hover) -->
+  <rect x="300" y="120" width="250" height="100" fill="#fff" stroke="#e0e0e0" stroke-width="1" rx="12"/>
+  <rect x="310" y="130" width="4" height="80" fill="#ff9900" rx="2"/>
+  <text x="325" y="150" fill="#333" font-family="Inter,sans-serif" font-size="14" font-weight="600">Subnet</text>
+  <text x="325" y="170" fill="#888" font-family="Inter,sans-serif" font-size="11">10.0.0.0/24</text>
+  <text x="325" y="190" fill="#888" font-family="Inter,sans-serif" font-size="10">○ configured</text>
+  <!-- Another card -->
+  <rect x="570" y="120" width="250" height="100" fill="#fff" stroke="#e0e0e0" stroke-width="1" rx="12"/>
+  <rect x="580" y="130" width="4" height="80" fill="#00d4aa" rx="2"/>
+  <text x="595" y="150" fill="#333" font-family="Inter,sans-serif" font-size="14" font-weight="600">Security Group</text>
+  <text x="595" y="170" fill="#888" font-family="Inter,sans-serif" font-size="11">3 ingress rules</text>
+  <text x="595" y="190" fill="#888" font-family="Inter,sans-serif" font-size="10">○ configured</text>
+  <!-- Loading state with spinner -->
+  <rect x="30" y="250" width="840" height="120" fill="#fff" stroke="#e0e0e0" stroke-width="1" rx="12"/>
+  <text x="50" y="280" fill="#1a1a2e" font-family="Inter,sans-serif" font-size="14" font-weight="600">Review &amp; Generate</text>
+  <!-- Animated spinner circle -->
+  <circle cx="60" cy="315" r="12" fill="none" stroke="#e0e0e0" stroke-width="3"/>
+  <path d="M 60 303 A 12 12 0 0 1 72 315" fill="none" stroke="#7B42BC" stroke-width="3" stroke-linecap="round"/>
+  <text x="85" y="320" fill="#7B42BC" font-family="Inter,sans-serif" font-size="13" font-weight="600">Validating with terraform CLI...</text>
+  <text x="85" y="340" fill="#888" font-family="Inter,sans-serif" font-size="11">Running terraform init + validate... this may take a moment.</text>
+  <!-- Progress bar -->
+  <rect x="85" y="350" width="300" height="4" fill="#e0e0e0" rx="2"/>
+  <rect x="85" y="350" width="180" height="4" fill="url(#btnGrad)" rx="2"/>
+  <!-- Buttons with effects -->
+  <rect x="30" y="400" width="140" height="44" fill="url(#btnGrad)" rx="10" filter="url(#glow)"/>
+  <text x="55" y="427" fill="#fff" font-family="Inter,sans-serif" font-size="14" font-weight="600">Generate ✨</text>
+  <text x="180" y="427" fill="#7B42BC" font-family="Inter,sans-serif" font-size="9" font-style="italic">← hover: glow shadow</text>
+  <rect x="350" y="400" width="120" height="44" fill="#fff" stroke="#d0d7de" stroke-width="1.5" rx="10"/>
+  <text x="375" y="427" fill="#555" font-family="Inter,sans-serif" font-size="14">Validate</text>
+  <rect x="480" y="400" width="160" height="44" fill="#fff" stroke="#d0d7de" stroke-width="1.5" rx="10"/>
+  <text x="500" y="427" fill="#555" font-family="Inter,sans-serif" font-size="14">CLI Validate</text>
+  <!-- Animation annotations -->
+  <rect x="30" y="470" width="840" height="100" fill="#f6f8fa" stroke="#e0e0e0" stroke-width="1" rx="8"/>
+  <text x="50" y="495" fill="#1a1a2e" font-family="Inter,sans-serif" font-size="13" font-weight="700">CSS Animation Effects:</text>
+  <text x="50" y="515" fill="#555" font-family="Inter,sans-serif" font-size="12">• Button hover: box-shadow glow + subtle scale(1.02)</text>
+  <text x="50" y="533" fill="#555" font-family="Inter,sans-serif" font-size="12">• Button press: scale(0.97) tactile feedback</text>
+  <text x="50" y="551" fill="#555" font-family="Inter,sans-serif" font-size="12">• Card hover: translateY(-2px) + border highlight</text>
+  <text x="450" y="515" fill="#555" font-family="Inter,sans-serif" font-size="12">• Page transition: fadeIn 0.3s ease</text>
+  <text x="450" y="533" fill="#555" font-family="Inter,sans-serif" font-size="12">• Loading: spinner + progress bar + status text</text>
+  <text x="450" y="551" fill="#555" font-family="Inter,sans-serif" font-size="12">• All CSS-only, no JS library needed</text>
+  <text x="450" y="585" fill="#aaa" font-family="Inter,sans-serif" font-size="11">Mockup 2: Micro Animations — Glow + Transitions + Loading States</text>
+</svg>

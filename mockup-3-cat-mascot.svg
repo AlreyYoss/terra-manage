@@ -1,0 +1,97 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="600" viewBox="0 0 900 600">
+  <rect width="900" height="600" fill="#f8f9fa"/>
+  <!-- Header -->
+  <rect width="900" height="60" fill="#fff" stroke="#e0e0e0" stroke-width="1"/>
+  <rect x="20" y="15" width="30" height="30" fill="#7B42BC" rx="8"/>
+  <text x="60" y="38" fill="#1a1a2e" font-family="Inter,sans-serif" font-size="16" font-weight="700">Terraform Generator</text>
+  <!-- Cat in header corner -->
+  <g transform="translate(820, 30)">
+    <path d="M-12,-8 L-8,-16 L-4,-8 Z" fill="#7B42BC"/>
+    <path d="M12,-8 L8,-16 L4,-8 Z" fill="#7B42BC"/>
+    <circle cx="0" cy="0" r="14" fill="#7B42BC"/>
+    <circle cx="-5" cy="-2" r="3" fill="#fff"/>
+    <circle cx="5" cy="-2" r="3" fill="#fff"/>
+    <circle cx="-5" cy="-2" r="1.5" fill="#1a1a2e"/>
+    <circle cx="5" cy="-2" r="1.5" fill="#1a1a2e"/>
+    <path d="M-3,3 L0,6 L3,3" fill="none" stroke="#fff" stroke-width="1.5" stroke-linecap="round"/>
+    <path d="M-8,4 L-12,2 M8,4 L12,2" stroke="#fff" stroke-width="1" stroke-linecap="round"/>
+  </g>
+  <!-- Empty state with cat -->
+  <rect x="100" y="90" width="700" height="220" fill="#fff" stroke="#e0e0e0" stroke-width="1" rx="16"/>
+  <text x="450" y="130" text-anchor="middle" fill="#1a1a2e" font-family="Inter,sans-serif" font-size="18" font-weight="700">No resources yet</text>
+  <!-- Big cat mascot - sleepy expression -->
+  <g transform="translate(450, 200)">
+    <path d="M-30,-20 L-20,-40 L-10,-20 Z" fill="#7B42BC"/>
+    <path d="M30,-20 L20,-40 L10,-20 Z" fill="#7B42BC"/>
+    <ellipse cx="0" cy="0" rx="35" ry="30" fill="#7B42BC"/>
+    <ellipse cx="-12" cy="-5" rx="6" ry="4" fill="#fff"/>
+    <ellipse cx="12" cy="-5" rx="6" ry="4" fill="#fff"/>
+    <line x1="-18" y1="-5" x2="-6" y2="-5" stroke="#1a1a2e" stroke-width="2" stroke-linecap="round"/>
+    <line x1="6" y1="-5" x2="18" y2="-5" stroke="#1a1a2e" stroke-width="2" stroke-linecap="round"/>
+    <path d="M-4,8 L0,12 L4,8" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"/>
+    <line x1="-20" y1="5" x2="-28" y2="2" stroke="#fff" stroke-width="1.5" stroke-linecap="round"/>
+    <line x1="20" y1="5" x2="28" y2="2" stroke="#fff" stroke-width="1.5" stroke-linecap="round"/>
+  </g>
+  <text x="450" y="270" text-anchor="middle" fill="#888" font-family="Inter,sans-serif" font-size="14">"去 Setup 加点东西吧~"</text>
+  <rect x="380" y="285" width="140" height="16" fill="#7B42BC" opacity="0.1" rx="8"/>
+  <text x="450" y="297" text-anchor="middle" fill="#7B42BC" font-family="Inter,sans-serif" font-size="11" font-weight="600">Go to Setup →</text>
+  <!-- Cat expression gallery -->
+  <text x="100" y="350" fill="#1a1a2e" font-family="Inter,sans-serif" font-size="14" font-weight="700">Cat Mascot Expressions:</text>
+  <!-- Normal -->
+  <g transform="translate(150, 410)">
+    <rect x="-45" y="-35" width="90" height="90" fill="#fff" stroke="#e0e0e0" rx="12"/>
+    <path d="M-20,-15 L-13,-28 L-7,-15 Z" fill="#7B42BC"/>
+    <path d="M20,-15 L13,-28 L7,-15 Z" fill="#7B42BC"/>
+    <circle cx="0" cy="0" r="22" fill="#7B42BC"/>
+    <circle cx="-8" cy="-3" r="4" fill="#fff"/>
+    <circle cx="8" cy="-3" r="4" fill="#fff"/>
+    <circle cx="-8" cy="-3" r="2" fill="#1a1a2e"/>
+    <circle cx="8" cy="-3" r="2" fill="#1a1a2e"/>
+    <path d="M-3,5 L0,9 L3,5" fill="none" stroke="#fff" stroke-width="1.5" stroke-linecap="round"/>
+    <text x="0" y="40" text-anchor="middle" fill="#555" font-family="Inter,sans-serif" font-size="11">Idle</text>
+  </g>
+  <!-- Loading -->
+  <g transform="translate(290, 410)">
+    <rect x="-45" y="-35" width="90" height="90" fill="#fff" stroke="#e0e0e0" rx="12"/>
+    <path d="M-20,-15 L-13,-28 L-7,-15 Z" fill="#7B42BC"/>
+    <path d="M20,-15 L13,-28 L7,-15 Z" fill="#7B42BC"/>
+    <circle cx="0" cy="0" r="22" fill="#7B42BC"/>
+    <line x1="-12" y1="-3" x2="-4" y2="-3" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/>
+    <line x1="4" y1="-3" x2="12" y2="-3" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/>
+    <ellipse cx="0" cy="7" rx="5" ry="4" fill="#fff"/>
+    <text x="0" y="40" text-anchor="middle" fill="#555" font-family="Inter,sans-serif" font-size="11">Loading</text>
+    <text x="0" y="54" text-anchor="middle" fill="#888" font-family="Inter,sans-serif" font-size="9">"正在生成..."</text>
+  </g>
+  <!-- Success -->
+  <g transform="translate(430, 410)">
+    <rect x="-45" y="-35" width="90" height="90" fill="#fff" stroke="#e0e0e0" rx="12"/>
+    <path d="M-20,-15 L-13,-28 L-7,-15 Z" fill="#00d4aa"/>
+    <path d="M20,-15 L13,-28 L7,-15 Z" fill="#00d4aa"/>
+    <circle cx="0" cy="0" r="22" fill="#00d4aa"/>
+    <path d="M-12,-6 Q-8,-10 -4,-6" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"/>
+    <path d="M4,-6 Q8,-10 12,-6" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"/>
+    <path d="M-5,5 L0,10 L5,5" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"/>
+    <text x="0" y="40" text-anchor="middle" fill="#555" font-family="Inter,sans-serif" font-size="11">Success</text>
+    <text x="0" y="54" text-anchor="middle" fill="#888" font-family="Inter,sans-serif" font-size="9">"搞定啦!"</text>
+  </g>
+  <!-- Error -->
+  <g transform="translate(570, 410)">
+    <rect x="-45" y="-35" width="90" height="90" fill="#fff" stroke="#e0e0e0" rx="12"/>
+    <path d="M-20,-15 L-13,-28 L-7,-15 Z" fill="#e74c3c"/>
+    <path d="M20,-15 L13,-28 L7,-15 Z" fill="#e74c3c"/>
+    <circle cx="0" cy="0" r="22" fill="#e74c3c"/>
+    <line x1="-10" y1="-8" x2="-2" y2="0" stroke="#fff" stroke-width="2" stroke-linecap="round"/>
+    <line x1="-2" y1="-8" x2="-10" y2="0" stroke="#fff" stroke-width="2" stroke-linecap="round"/>
+    <line x1="2" y1="-8" x2="10" y2="0" stroke="#fff" stroke-width="2" stroke-linecap="round"/>
+    <line x1="10" y1="-8" x2="2" y2="0" stroke="#fff" stroke-width="2" stroke-linecap="round"/>
+    <ellipse cx="0" cy="8" rx="4" ry="3" fill="#fff"/>
+    <text x="0" y="40" text-anchor="middle" fill="#555" font-family="Inter,sans-serif" font-size="11">Error</text>
+    <text x="0" y="54" text-anchor="middle" fill="#888" font-family="Inter,sans-serif" font-size="9">"出错了..."</text>
+  </g>
+  <!-- Info -->
+  <text x="100" y="530" fill="#888" font-family="Inter,sans-serif" font-size="12">• Pure SVG cat, 4 expressions (idle/loading/success/error)</text>
+  <text x="100" y="548" fill="#888" font-family="Inter,sans-serif" font-size="12">• Appears in empty states, loading, success toast, error messages</text>
+  <text x="100" y="566" fill="#888" font-family="Inter,sans-serif" font-size="12">• Small version in header corner, large version in empty states</text>
+  <text x="100" y="584" fill="#888" font-family="Inter,sans-serif" font-size="12">• Color changes with state: purple(idle) / teal(success) / red(error)</text>
+  <text x="450" y="585" text-anchor="middle" fill="#aaa" font-family="Inter,sans-serif" font-size="11">Mockup 3: Cat Mascot — 4 Expressions in SVG</text>
+</svg>

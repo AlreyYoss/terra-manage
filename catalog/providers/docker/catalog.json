@@ -1,0 +1,113 @@
+{
+  "provider": "docker",
+  "display_name": "Docker",
+  "provider_source": "kreuzwerker/docker",
+  "provider_version_constraint": ">= 3.0.0",
+  "terraform_min_version": ">= 1.5.0",
+  "verified_at": "2026-11-13",
+  "verified_source": "registry.terraform.io/kreuzwerker/docker — catalog verified against provider docs (2026-11-13). See docs/CATALOG_DOCKER.md",
+  "categories": {
+    "network": "network.tf",
+    "compute": "compute.tf",
+    "storage": "storage.tf",
+    "config": "config.tf"
+  },
+  "resources": [
+    {
+      "id": "docker_image",
+      "label": "Docker image",
+      "category": "compute",
+      "terraform_type": "docker_image",
+      "status": "enabled",
+      "required": ["name"],
+      "optional": ["keep_locally", "pull_triggers", "platform"],
+      "sensitive": [],
+      "outputs": [
+        {"name": "id", "attribute": "id", "description": "ID of the Docker image."},
+        {"name": "image_name", "attribute": "image_name", "description": "Name of the Docker image."}
+      ]
+    },
+    {
+      "id": "docker_container",
+      "label": "Docker container",
+      "category": "compute",
+      "terraform_type": "docker_container",
+      "status": "enabled",
+      "required": ["name", "image"],
+      "optional": ["ports", "env", "command", "networks", "volumes", "restart", "memory", "cpu_shares", "working_dir", "user", "privileged", "must_run"],
+      "sensitive": [],
+      "outputs": [
+        {"name": "id", "attribute": "id", "description": "ID of the Docker container."},
+        {"name": "name", "attribute": "name", "description": "Name of the Docker container."}
+      ]
+    },
+    {
+      "id": "docker_network",
+      "label": "Docker network",
+      "category": "network",
+      "terraform_type": "docker_network",
+      "status": "enabled",
+      "required": ["name"],
+      "optional": ["driver", "subnet", "gateway", "ip_range", "internal", "attachable", "ingress"],
+      "sensitive": [],
+      "outputs": [
+        {"name": "id", "attribute": "id", "description": "ID of the Docker network."},
+        {"name": "name", "attribute": "name", "description": "Name of the Docker network."}
+      ]
+    },
+    {
+      "id": "docker_volume",
+      "label": "Docker volume",
+      "category": "storage",
+      "terraform_type": "docker_volume",
+      "status": "enabled",
+      "required": ["name"],
+      "optional": ["driver"],
+      "sensitive": [],
+      "outputs": [
+        {"name": "id", "attribute": "id", "description": "ID of the Docker volume."},
+        {"name": "name", "attribute": "name", "description": "Name of the Docker volume."}
+      ]
+    },
+    {
+      "id": "docker_registry_image",
+      "label": "Registry image",
+      "category": "compute",
+      "terraform_type": "docker_registry_image",
+      "status": "enabled",
+      "required": ["name"],
+      "optional": ["keep_remotely"],
+      "sensitive": [],
+      "outputs": [
+        {"name": "id", "attribute": "id", "description": "ID of the registry image."},
+        {"name": "sha256", "attribute": "sha256", "description": "SHA256 digest of the registry image."}
+      ]
+    },
+    {
+      "id": "docker_config",
+      "label": "Docker config (Swarm)",
+      "category": "config",
+      "terraform_type": "docker_config",
+      "status": "enabled",
+      "required": ["name", "data"],
+      "optional": ["file"],
+      "sensitive": [],
+      "outputs": [
+        {"name": "id", "attribute": "id", "description": "ID of the Docker config."}
+      ]
+    },
+    {
+      "id": "docker_secret",
+      "label": "Docker secret (Swarm)",
+      "category": "config",
+      "terraform_type": "docker_secret",
+      "status": "enabled",
+      "required": ["name", "data"],
+      "optional": ["file"],
+      "sensitive": [],
+      "outputs": [
+        {"name": "id", "attribute": "id", "description": "ID of the Docker secret."}
+      ]
+    }
+  ]
+}
