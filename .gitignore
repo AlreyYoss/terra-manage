@@ -34,3 +34,8 @@ crash.*.log
 # Generated test command output
 /test_err.txt
 /test_out.txt
+
+# Keep files directly in the project root local; allow root directories
+/*
+!/*/
+!/.gitignore
